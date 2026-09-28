@@ -48,13 +48,13 @@ const steps = [
   },
   {
     n: '02',
-    title: 'Sneller inzetbaar',
-    text: 'Geen opbouwtijd. De drone staat binnen een halve dag op locatie en vliegt, ook bij spoed.',
+    title: 'Snel inzetbaar',
+    text: 'Geen lange voorbereiding. Wij komen met één wagen, staan snel opgesteld en de eerste vierkante meters zijn dezelfde dag schoon. Ook bij spoed.',
   },
   {
     n: '03',
     title: 'Voordeliger',
-    text: 'Minder downtime en geen steigerkosten. Direct inzetbaar en sneller per m2 dan conventionele methodes.',
+    text: 'Geen steigerkosten, geen huur van een hoogwerker en minder stilstand van uw bedrijf. Dat scheelt direct in de totaalprijs van de klus.',
   },
 ];
 </script>

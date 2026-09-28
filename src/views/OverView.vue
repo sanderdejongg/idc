@@ -4,6 +4,24 @@ import PageHero from '../components/PageHero.vue';
 import zonnepanelen from '../assets/img/zonnepanelen.jpg';
 import heroImg from '../assets/img/hero.jpg';
 
+const topics = [
+  {
+    n: '01',
+    title: 'Onze focus',
+    text: 'De industriële sector: productielocaties, havens en infrastructuur. Elke klus begint met een locatie-inspectie van hoogte, bereikbaarheid, waterafvoer, omgeving en veiligheidszones. Daarna leggen we het plan vast en werken we volgens uw eigen procedures.',
+  },
+  {
+    n: '02',
+    title: 'Vergunning en certificering',
+    text: 'Onze vluchten worden uitgevoerd met vergunning van de ILT en onze piloten zijn EASA-gecertificeerd. Dat betekent vaste procedures, aantoonbare bevoegdheid van de piloot en een risicobeoordeling per locatie: de basis om op een industrieterrein of in een haven te mogen werken.',
+  },
+  {
+    n: '03',
+    title: 'Heel Nederland',
+    text: 'Wij werken vanuit Groningen door het hele land en zijn bereikbaar voor spoedopdrachten wanneer een schip of een productielijn niet kan wachten.',
+  },
+];
+
 const commitments = [
   'Vluchten onder ILT-vergunning',
   'EASA-gecertificeerde piloten',
@@ -15,31 +33,19 @@ const commitments = [
 
 <template>
   <main>
-    <PageHero kicker="Over ons" title="Vanuit Groningen, de hele industrie in" />
+    <PageHero
+      kicker="Over ons"
+      title="Vanuit Groningen, de hele industrie in"
+      lead="Industrial Drone Cleaning reinigt industriële objecten met een drone waaronder een hogedrukinstallatie hangt. Wat vroeger een steiger, een hoogwerker of een klimteam vroeg, doen wij vanaf de grond: sneller opgebouwd, minder risico, geen mensen op hoogte."
+    />
 
     <section class="intro">
-      <div class="copy" v-reveal>
-        <p class="lead">
-          Industrial Drone Cleaning reinigt industriële objecten met een drone waaronder een
-          hogedrukinstallatie hangt. Wat vroeger een steiger, een hoogwerker of een klimteam vroeg,
-          doen wij vanaf de grond: sneller opgebouwd, minder risico, geen mensen op hoogte.
-        </p>
-        <p>
-          Onze focus ligt op de industriële sector: productielocaties, havens en infrastructuur.
-          Elke klus begint met een locatie-inspectie — hoogte, bereikbaarheid, waterafvoer, omgeving
-          en veiligheidszones. Daarna leggen we het plan vast en werken we volgens uw eigen
-          procedures.
-        </p>
-        <p>
-          Onze vluchten worden uitgevoerd met vergunning van de ILT en onze piloten zijn
-          EASA-gecertificeerd. Dat betekent vaste procedures, aantoonbare bevoegdheid van de piloot
-          en een risicobeoordeling per locatie — de basis om op een industrieterrein of in een haven
-          te mogen werken.
-        </p>
-        <p class="last">
-          Wij werken door heel Nederland en zijn bereikbaar voor spoedopdrachten wanneer een schip
-          of een productielijn niet kan wachten.
-        </p>
+      <div class="topics">
+        <div v-for="(topic, i) in topics" :key="topic.n" class="topic" v-reveal="i * 0.06">
+          <div class="index">{{ topic.n }}</div>
+          <h2>{{ topic.title }}</h2>
+          <p>{{ topic.text }}</p>
+        </div>
       </div>
       <Blueprint class="commitments" v-reveal="0.08">
         <h3>Vaste afspraken</h3>
@@ -71,18 +77,37 @@ const commitments = [
   gap: 56px;
   align-items: start;
 }
-.copy p {
+.topics {
+  display: grid;
+  gap: 8px;
+}
+.topic {
+  padding: 22px 0;
+  border-top: 1px solid var(--color-divider);
+}
+.topic:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+.index {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-700);
+}
+.topic h2 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 6px 0 10px;
+}
+.topic p {
   font-size: 16px;
   line-height: 1.6;
   color: var(--color-neutral-800);
-  margin: 0 0 16px;
-}
-.copy p.lead {
-  font-size: 18px;
-  color: var(--color-text);
-}
-.copy p.last {
   margin: 0;
+  max-width: 60ch;
 }
 
 .commitments {

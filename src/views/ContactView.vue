@@ -29,7 +29,11 @@ function submitForm() {
 
 <template>
   <main>
-    <PageHero kicker="Contact" title="Inspectie aanvragen" />
+    <PageHero
+      kicker="Contact"
+      title="Inspectie aanvragen"
+      lead="No cure, no pay: bent u niet tevreden met het resultaat, dan betaalt u niet. Vraag een inspectie aan en wij nemen contact op voor een locatiebezoek."
+    />
 
     <section class="contact">
       <Blueprint class="form-card" v-reveal>
@@ -77,6 +81,7 @@ function submitForm() {
             />
           </div>
           <button type="submit" class="btn btn-cta">Aanvraag versturen</button>
+          <p class="guarantee">No cure, no pay</p>
           <p v-if="sent" class="confirm">
             Uw mailclient wordt geopend om de aanvraag te versturen.
           </p>
@@ -128,6 +133,14 @@ function submitForm() {
   background: var(--color-accent-2);
   color: #fff;
   align-self: start;
+}
+.guarantee {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-700);
+  margin: -4px 0 0;
 }
 .confirm {
   font-size: 14px;
