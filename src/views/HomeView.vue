@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import Blueprint from '../components/Blueprint.vue';
 import { useHeroParallax } from '../composables/useHeroParallax';
 import { useCountUp } from '../composables/useCountUp';
@@ -7,56 +7,28 @@ import heroImg from '../assets/img/hero.jpg';
 import zonnepark from '../assets/img/zonnepark.jpg';
 import haven from '../assets/img/haven.webp';
 import gebouw from '../assets/img/gebouw.jpg';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n();
 
 const heroImgRef = ref<HTMLImageElement | null>(null);
 useHeroParallax(heroImgRef);
 
-const stats = [
-  { target: 250, suffix: ' bar', label: 'Werkdruk' },
-  { target: 100, suffix: ' m', label: 'Werkhoogte' },
-  { target: 100, suffix: ' °C', label: 'Watertemperatuur' },
-  { target: null, display: 'Osmose', label: 'Optioneel' },
-];
-const statCounts = useCountUp(stats.map((stat) => stat.target ?? 0));
+const stats = computed(() => {
+  const labels = t.value.home.stats;
+  return [
+    { target: 250, suffix: ' bar', label: labels.pressure },
+    { target: 100, suffix: ' m', label: labels.height },
+    { target: 100, suffix: ' °C', label: labels.temperature },
+    { target: null, display: labels.osmosis, label: labels.optional },
+  ];
+});
+const statCounts = useCountUp(stats.value.map((stat) => stat.target ?? 0));
 
-const services = [
-  {
-    img: heroImg,
-    alt: 'Industriehal',
-    title: 'Industrie & gebouwen',
-    text: "Hallen, silo's, leidingbruggen en installaties, vanaf de grond bediend.",
-  },
-  {
-    img: zonnepark,
-    alt: 'Zonnepark',
-    title: 'Energie',
-    text: 'Windturbines en zonneparken, met osmosewater voor maximale opbrengst zonder strepen.',
-  },
-  {
-    img: haven,
-    alt: 'Brug in de haven',
-    title: 'Havens & infra',
-    text: 'Schepen bij aankomst, bruggen en viaducten — zonder hoogwerkers of klimwerk.',
-  },
-];
-
-const steps = [
-  {
-    n: '01',
-    title: 'Veiliger',
-    text: 'Niemand hoeft de hoogte in. Geen steiger, geen hoogwerker, geen klimwerk — het risico van werken op hoogte verdwijnt uit de klus.',
-  },
-  {
-    n: '02',
-    title: 'Snel inzetbaar',
-    text: 'De drone kan binnen een kwartier gereedgemaakt worden en klaarstaan voor gebruik.',
-  },
-  {
-    n: '03',
-    title: 'Voordeliger',
-    text: 'Geen steigerkosten, geen huur van een hoogwerker en minder stilstand van uw bedrijf. Dat scheelt direct in de totaalprijs van de klus.',
-  },
-];
+const serviceImages = [heroImg, zonnepark, haven];
+const services = computed(() =>
+  t.value.home.services.map((service, i) => ({ ...service, img: serviceImages[i] })),
+);
 </script>
 
 <template>
@@ -65,33 +37,31 @@ const steps = [
       <img
         ref="heroImgRef"
         :src="heroImg"
-        alt="Drone reinigt een windturbineblad"
+        :alt="t.home.heroAlt"
         class="hero-bg hero-parallax-img"
       />
       <div class="hero-content">
-        <div class="kicker kicker-light">Industrieel reinigen met drones</div>
+        <div class="kicker kicker-light">{{ t.home.kicker }}</div>
         <h1 class="hero-title">
-          <span>250 bar</span>
-          <span>op 100 meter hoogte</span>
+          <span v-for="line in t.home.titleLines" :key="line">{{ line }}</span>
         </h1>
-        <p class="hero-text">
-          Gevels, schepen, turbines en infrastructuur reinigen zonder steiger of hoogwerker. Water
-          tot 100 graden, optioneel osmosewater voor een vlekvrij resultaat.
-        </p>
+        <p class="hero-text">{{ t.home.text }}</p>
         <div class="hero-actions">
-          <router-link to="/contact" class="btn btn-cta">Inspectie aanvragen</router-link>
+          <router-link to="/contact" class="btn btn-cta">{{ t.home.ctaInspection }}</router-link>
           <router-link
             :to="{ path: '/contact', query: { type: 'demo' } }"
             class="btn btn-outline-light"
           >
-            Demo aanvragen
+            {{ t.home.ctaDemo }}
           </router-link>
-          <router-link to="/diensten" class="btn btn-outline-light">Bekijk diensten</router-link>
+          <router-link to="/diensten" class="btn btn-outline-light">
+            {{ t.home.ctaServices }}
+          </router-link>
         </div>
-        <p class="hero-guarantee">No cure, no pay — niet tevreden, dan betaalt u niet</p>
+        <p class="hero-guarantee">{{ t.home.guarantee }}</p>
       </div>
       <div class="stats">
-        <div v-for="(stat, i) in stats" :key="stat.label" class="stat">
+        <div v-for="(stat, i) in stats" :key="i" class="stat">
           <div class="stat-value">
             {{ stat.target !== null ? statCounts[i] + stat.suffix : stat.display }}
           </div>
@@ -102,16 +72,11 @@ const steps = [
 
     <section class="services">
       <div class="section-head">
-        <h2>Wat wij reinigen</h2>
-        <router-link to="/diensten" class="link-arrow">Alle diensten →</router-link>
+        <h2>{{ t.home.servicesTitle }}</h2>
+        <router-link to="/diensten" class="link-arrow">{{ t.home.allServices }}</router-link>
       </div>
       <div class="services-grid">
-        <Blueprint
-          v-for="(service, i) in services"
-          :key="service.title"
-          v-reveal="i * 0.08"
-          tag="figure"
-        >
+        <Blueprint v-for="(service, i) in services" :key="i" v-reveal="i * 0.08" tag="figure">
           <img :src="service.img" :alt="service.alt" class="service-img" />
           <figcaption class="service-caption">
             <h3>{{ service.title }}</h3>
@@ -123,26 +88,23 @@ const steps = [
 
     <section class="approach">
       <div class="approach-copy" v-reveal>
-        <div class="kicker">Werkwijze</div>
+        <div class="kicker">{{ t.home.approachKicker }}</div>
         <hr class="divider" />
-        <h2>Geen steiger, geen hoogwerker, geen stilstand</h2>
-        <p class="approach-text">
-          Eén piloot, één operator, één opstelplaats. Wij inspecteren de locatie vooraf, bepalen de
-          aanvliegroute en werken volgens vaste veiligheidsafspraken met uw eigen procedures.
-        </p>
+        <h2>{{ t.home.approachTitle }}</h2>
+        <p class="approach-text">{{ t.home.approachText }}</p>
         <div class="steps">
-          <div v-for="step in steps" :key="step.n" class="step">
-            <span class="step-n">{{ step.n }}</span>
+          <div v-for="(step, i) in t.home.steps" :key="i" class="step">
+            <span class="step-n">{{ String(i + 1).padStart(2, '0') }}</span>
             <span class="step-body">
               <strong>{{ step.title }}</strong>
               {{ step.text }}
             </span>
           </div>
         </div>
-        <router-link to="/over-ons" class="btn btn-secondary">Over ons</router-link>
+        <router-link to="/over-ons" class="btn btn-secondary">{{ t.home.aboutLink }}</router-link>
       </div>
       <Blueprint tag="figure" class="approach-figure" v-reveal="0.1">
-        <img :src="gebouw" alt="Drone reinigt de gevel van een industriehal" class="approach-img" />
+        <img :src="gebouw" :alt="t.home.approachAlt" class="approach-img" />
       </Blueprint>
     </section>
   </main>
@@ -169,6 +131,7 @@ main {
 /* Hero */
 .hero {
   position: relative;
+  overflow: hidden;
   background: var(--ink-900);
   color: #fff;
 }
@@ -210,14 +173,6 @@ main {
   margin-top: 34px;
   flex-wrap: wrap;
 }
-.hero-guarantee {
-  font-family: var(--font-heading);
-  font-size: 14px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent-2);
-  margin: 18px 0 0;
-}
 .btn-cta {
   background: var(--color-accent-2);
   color: #fff;
@@ -225,6 +180,14 @@ main {
 .btn-outline-light {
   border: 1px solid rgba(255, 255, 255, 0.45);
   color: #fff;
+}
+.hero-guarantee {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-2);
+  margin: 18px 0 0;
 }
 
 .stats {

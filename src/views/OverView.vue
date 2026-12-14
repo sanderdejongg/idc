@@ -1,77 +1,34 @@
 <script setup lang="ts">
 import Blueprint from '../components/Blueprint.vue';
 import PageHero from '../components/PageHero.vue';
+import { useI18n } from '../i18n';
 
-const topics = [
-  {
-    n: '01',
-    title: 'Onze focus',
-    text: 'De industriële sector: productielocaties, havens en infrastructuur. Elke klus begint met een locatie-inspectie van hoogte, bereikbaarheid, waterafvoer, omgeving en veiligheidszones. Daarna leggen we het plan vast en werken we volgens uw eigen procedures.',
-  },
-  {
-    n: '02',
-    title: 'Vergunning en certificering',
-    text: 'Onze vluchten worden uitgevoerd met vergunning van de ILT en onze piloten zijn EASA-gecertificeerd. Dat betekent vaste procedures, aantoonbare bevoegdheid van de piloot en een risicobeoordeling per locatie: de basis om op een industrieterrein of in een haven te mogen werken.',
-  },
-  {
-    n: '03',
-    title: 'Heel Nederland',
-    text: 'Wij werken vanuit Groningen door het hele land en zijn bereikbaar voor spoedopdrachten wanneer een schip of een productielijn niet kan wachten.',
-  },
-];
-
-const commitments = [
-  'Vluchten onder ILT-vergunning',
-  'EASA-gecertificeerde piloten',
-  'Locatie-inspectie vóór elke opdracht',
-  'Werken volgens uw veiligheidsprocedures',
-  'Rapportage met beeld voor en na',
-];
+const { t } = useI18n();
 </script>
 
 <template>
   <main>
-    <PageHero kicker="Over ons" title="Vanuit Groningen, de hele industrie in" />
+    <PageHero :kicker="t.over.kicker" :title="t.over.title" />
 
     <section class="story">
       <div class="story-copy" v-reveal>
-        <h2>Over ons</h2>
+        <h2>{{ t.over.storyTitle }}</h2>
+        <p v-for="(paragraph, i) in t.over.story" :key="i">{{ paragraph }}</p>
         <p>
-          Industrial Drone Cleaning is opgericht door Rogier Verhagen en Yorrick Kuipers. Wij zijn
-          beiden al jaren actief in de industrie als Rope Access Technicians. In die jaren hebben we
-          op de hoogste en meest uiteenlopende locaties gewerkt: van het inspecteren van
-          installaties en het vervangen van onderdelen tot het reinigen van gevels en constructies.
-        </p>
-        <p>
-          Werken op hoogte brengt altijd risico's met zich mee, hoe ervaren je ook bent. Juist die
-          ervaring zette ons aan het denken: kan dit veiliger? Het antwoord vonden we in drones. Met
-          een drone voeren we het werk uit zonder dat een mens zich aan een touw hoeft te hangen of
-          op een steiger of hoogwerker hoeft te staan.
-        </p>
-        <p>
-          Wij weten dus precies wat het werk inhoudt, waar de knelpunten zitten en waar de risico's
-          liggen. Die praktijkkennis nemen we mee in elke opdracht. Zo combineren we vakmanschap uit
-          de rope access met de nieuwste dronetechnieken, voor een veilige, efficiënte en grondige
-          reiniging.
-        </p>
-        <p>
-          Veiligheid, kwaliteit en een heldere werkwijze staan bij ons voorop. Benieuwd wat wij voor
-          uw project kunnen betekenen?
-          <router-link to="/contact" class="inline-link"
-            >Neem gerust contact met ons op.</router-link
-          >
+          {{ t.over.storyClosing }}
+          <router-link to="/contact" class="inline-link">{{ t.over.storyLink }}</router-link>
         </p>
         <div class="signature">
           <strong>Rogier Verhagen &amp; Yorrick Kuipers</strong>
-          <span>Oprichters, Industrial Drone Cleaning</span>
+          <span>{{ t.over.signatureRole }}</span>
         </div>
       </div>
 
       <aside class="story-side">
         <Blueprint class="commitments" v-reveal="0.1">
-          <h3>Vaste afspraken</h3>
+          <h3>{{ t.over.commitmentsTitle }}</h3>
           <div class="list">
-            <div v-for="(item, i) in commitments" :key="item" class="item">
+            <div v-for="(item, i) in t.over.commitments" :key="i" class="item">
               <span class="n">{{ String(i + 1).padStart(2, '0') }}</span>
               <span>{{ item }}</span>
             </div>
@@ -81,8 +38,8 @@ const commitments = [
     </section>
 
     <section class="topics">
-      <div v-for="(topic, i) in topics" :key="topic.n" class="topic" v-reveal="i * 0.06">
-        <div class="index">{{ topic.n }}</div>
+      <div v-for="(topic, i) in t.over.topics" :key="i" class="topic" v-reveal="i * 0.06">
+        <div class="index">{{ String(i + 1).padStart(2, '0') }}</div>
         <h2>{{ topic.title }}</h2>
         <p>{{ topic.text }}</p>
       </div>

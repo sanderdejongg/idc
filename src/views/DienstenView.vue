@@ -1,73 +1,27 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import Blueprint from '../components/Blueprint.vue';
 import PageHero from '../components/PageHero.vue';
+import { useI18n } from '../i18n';
 
-const services = [
-  {
-    n: '01',
-    title: 'Industriële installaties',
-    text: "Silo's, tanks, leidingbruggen, kranen en installaties op productielocaties. Wij werken vanaf een vaste opstelplaats, dus de productie kan doorlopen en er hoeft geen steigerwerk te worden opgebouwd.",
-    tags: ["Silo's & tanks", 'Leidingbruggen', 'Kranen & installaties'],
-  },
-  {
-    n: '02',
-    title: 'Glasbewassing',
-    text: 'Ramen, glazen gevels, lichtstraten en atriumdaken tot 100 meter hoogte. Wij werken met osmosewater, zodat het glas vlek- en kalkvrij opdroogt zonder nawerk. Geen glazenwassersgondel, geen hoogwerker en geen mensen op hoogte.',
-    tags: ['Glazen gevels', 'Lichtstraten', 'Atriumdaken', 'Osmosewater'],
-  },
-  {
-    n: '03',
-    title: 'Gevel- en dakreiniging',
-    text: 'Gevels en daken van bedrijfspanden, kantoren, distributiecentra en appartementencomplexen. Groene aanslag, stof en uitlaatvervuiling eraf, ook bij grote oppervlakken en op hoogte. Het pand blijft in gebruik en er staat geen steiger voor de deur.',
-    tags: ['Gevelreiniging', 'Dakreiniging', 'Groene aanslag'],
-  },
-  {
-    n: '04',
-    title: 'Windenergie',
-    text: 'Turbinebladen, mast en gondel van windturbines, gereinigd met osmosewater zodat er geen kalk of strepen achterblijven. Vervuiling op de bladen kost rendement; reinigen is meetbaar terugverdiend. Wij werken tot een ashoogte van maximaal 100 meter.',
-    tags: ['Turbinebladen', 'Mast & gondel', 'Ashoogte max. 100 m', 'Osmosewater'],
-  },
-  {
-    n: '05',
-    title: 'Zonne-energie',
-    text: 'Zonneparken en zonnedaken, gereinigd met osmosewater zodat de panelen vlek- en kalkvrij opdrogen. Stof, vogelpoep en algen kosten opbrengst; een schoon paneel levert direct meer. Ook grote velden zijn snel gedaan, zonder dat er iemand over de panelen loopt.',
-    tags: ['Zonneparken', 'Zonnedaken', 'Osmosewater'],
-  },
-  {
-    n: '06',
-    title: 'Infrastructuur',
-    text: 'Aanslag, algen en uitlaatvervuiling van bruggen, viaducten, geluidsschermen, portalen en sluizen. Wij zijn inzetbaar voor beheerders als Rijkswaterstaat, provincies en gemeenten en stemmen het vliegplan af op hun verkeersmaatregelen: vanaf de berm, het water of de kant, of binnen een geplande stremming.',
-    tags: ['Bruggen', 'Viaducten', 'Geluidsschermen'],
-  },
-  {
-    n: '07',
-    title: 'Schepen in de haven',
-    text: 'Rompen, opbouw, dekken en schoorstenen van schepen die aankomen. Zout, roetaanslag en vervuiling eraf terwijl het schip aan de kade ligt — klaar voor inspectie, verf of oplevering.',
-    tags: ['Romp & opbouw', 'Dek', 'Aan de kade'],
-    wide: true,
-  },
-];
+const { t } = useI18n();
 
-const specs = [
-  { label: 'Werkdruk', value: 'tot 250 bar', note: 'Op elke nozzle' },
-  { label: 'Werkhoogte', value: 'max. 100 m', note: 'Zonder steiger of hoogwerker' },
-  { label: 'Watertemperatuur', value: 'tot 100 °C', note: 'Voor vet, olie en aanslag' },
-  { label: 'Osmosewater', value: 'Optioneel', note: 'Vlekvrij op glas en panelen' },
-  {
-    label: 'Zeep & schoonmaakmiddelen',
-    value: 'Mogelijk',
-    note: 'Alleen 100% biologisch afbreekbare zeep',
-  },
-];
+const services = computed(() =>
+  t.value.diensten.services.map((service, i, all) => ({
+    ...service,
+    n: String(i + 1).padStart(2, '0'),
+    wide: i === all.length - 1,
+  })),
+);
 </script>
 
 <template>
   <main>
     <PageHero
-      kicker="Diensten"
-      title="Reinigen waar mensen niet veilig komen"
+      :kicker="t.diensten.kicker"
+      :title="t.diensten.title"
       title-max-width="24ch"
-      lead="Onze drone draagt een hogedrukinstallatie van 250 bar tot 100 meter hoogte. Warm water tot 100 graden voor vet en aanslag, osmosewater voor glas en panelen. Veiliger dan werken op hoogte, sneller inzetbaar dan een steiger en voordeliger dan een hoogwerker."
+      :lead="t.diensten.lead"
     />
 
     <section class="services">
@@ -92,12 +46,12 @@ const specs = [
     <section class="spec-section">
       <Blueprint class="spec-sheet" v-reveal>
         <div class="spec-head">
-          <span class="spec-title">Technische specificatie — reinigingsunit</span>
+          <span class="spec-title">{{ t.diensten.specTitle }}</span>
           <span class="spec-id">IDC-01</span>
         </div>
         <table class="table">
           <tbody>
-            <tr v-for="row in specs" :key="row.label">
+            <tr v-for="(row, i) in t.diensten.specs" :key="i">
               <td class="spec-label">{{ row.label }}</td>
               <td class="spec-value">{{ row.value }}</td>
               <td class="spec-note">{{ row.note }}</td>

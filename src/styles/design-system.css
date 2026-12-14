@@ -8,10 +8,7 @@
 @font-face {
   font-family: 'Barlow Condensed Fallback';
   src:
-    local('-apple-system'),
-    local('Segoe UI'),
-    local('Roboto'),
-    local('Helvetica Neue'),
+    local('-apple-system'), local('Segoe UI'), local('Roboto'), local('Helvetica Neue'),
     local('Arial');
   size-adjust: 68%;
 }

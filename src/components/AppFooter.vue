@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import logo from '../assets/img/logo-idc.png';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n();
 </script>
 
 <template>
@@ -9,7 +12,7 @@ import logo from '../assets/img/logo-idc.png';
       <span class="brand-name">Industrial Drone Cleaning</span>
     </div>
     <div class="contact-line">
-      Groningen · <a href="tel:+31634001338">06 34 00 13 38</a> ·
+      Groningen · <a href="tel:+31634001338">{{ t.phone }}</a> ·
       <a href="mailto:industrialdronecleaning@gmail.com">industrialdronecleaning@gmail.com</a>
     </div>
   </footer>
