@@ -51,7 +51,7 @@ const services = [
 const specs = [
   { label: 'Werkdruk', value: 'tot 250 bar', note: 'Op elke nozzle' },
   { label: 'Werkhoogte', value: 'max. 100 m', note: 'Zonder steiger of hoogwerker' },
-  { label: 'Watertemperatuur', value: 'tot 120 °C', note: 'Voor vet, olie en aanslag' },
+  { label: 'Watertemperatuur', value: 'tot 100 °C', note: 'Voor vet, olie en aanslag' },
   { label: 'Osmosewater', value: 'Optioneel', note: 'Vlekvrij op glas en panelen' },
   {
     label: 'Zeep & schoonmaakmiddelen',
@@ -67,7 +67,7 @@ const specs = [
       kicker="Diensten"
       title="Reinigen waar mensen niet veilig komen"
       title-max-width="24ch"
-      lead="Onze drone draagt een hogedrukinstallatie van 250 bar tot 100 meter hoogte. Warm water tot 120 graden voor vet en aanslag, osmosewater voor glas en panelen. Veiliger dan werken op hoogte, sneller inzetbaar dan een steiger en voordeliger dan een hoogwerker."
+      lead="Onze drone draagt een hogedrukinstallatie van 250 bar tot 100 meter hoogte. Warm water tot 100 graden voor vet en aanslag, osmosewater voor glas en panelen. Veiliger dan werken op hoogte, sneller inzetbaar dan een steiger en voordeliger dan een hoogwerker."
     />
 
     <section class="services">

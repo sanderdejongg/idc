@@ -22,9 +22,13 @@ const router = createRouter({
       component: () => import('../views/OverView.vue'),
     },
     {
+      path: '/kosten',
+      name: 'kosten',
+      component: () => import('../views/KostenView.vue'),
+    },
+    {
       path: '/prijzen',
-      name: 'prijzen',
-      component: () => import('../views/PrijzenView.vue'),
+      redirect: '/kosten',
     },
     {
       path: '/contact',

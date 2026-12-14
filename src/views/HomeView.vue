@@ -14,7 +14,7 @@ useHeroParallax(heroImgRef);
 const stats = [
   { target: 250, suffix: ' bar', label: 'Werkdruk' },
   { target: 100, suffix: ' m', label: 'Werkhoogte' },
-  { target: 120, suffix: ' °C', label: 'Watertemperatuur' },
+  { target: 100, suffix: ' °C', label: 'Watertemperatuur' },
   { target: null, display: 'Osmose', label: 'Optioneel' },
 ];
 const statCounts = useCountUp(stats.map((stat) => stat.target ?? 0));
@@ -49,7 +49,7 @@ const steps = [
   {
     n: '02',
     title: 'Snel inzetbaar',
-    text: 'Geen lange voorbereiding. Wij komen met één wagen, staan snel opgesteld en de eerste vierkante meters zijn dezelfde dag schoon. Ook bij spoed.',
+    text: 'De drone kan binnen een kwartier gereedgemaakt worden en klaarstaan voor gebruik.',
   },
   {
     n: '03',
@@ -76,12 +76,19 @@ const steps = [
         </h1>
         <p class="hero-text">
           Gevels, schepen, turbines en infrastructuur reinigen zonder steiger of hoogwerker. Water
-          tot 120 graden, optioneel osmosewater voor een vlekvrij resultaat.
+          tot 100 graden, optioneel osmosewater voor een vlekvrij resultaat.
         </p>
         <div class="hero-actions">
           <router-link to="/contact" class="btn btn-cta">Inspectie aanvragen</router-link>
+          <router-link
+            :to="{ path: '/contact', query: { type: 'demo' } }"
+            class="btn btn-outline-light"
+          >
+            Demo aanvragen
+          </router-link>
           <router-link to="/diensten" class="btn btn-outline-light">Bekijk diensten</router-link>
         </div>
+        <p class="hero-guarantee">No cure, no pay — niet tevreden, dan betaalt u niet</p>
       </div>
       <div class="stats">
         <div v-for="(stat, i) in stats" :key="stat.label" class="stat">
@@ -202,6 +209,14 @@ main {
   gap: 12px;
   margin-top: 34px;
   flex-wrap: wrap;
+}
+.hero-guarantee {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-2);
+  margin: 18px 0 0;
 }
 .btn-cta {
   background: var(--color-accent-2);

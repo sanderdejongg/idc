@@ -5,16 +5,16 @@ const links = [
   { to: '/', label: 'Home' },
   { to: '/diensten', label: 'Diensten' },
   { to: '/over-ons', label: 'Over ons' },
-  { to: '/prijzen', label: 'Prijzen' },
+  { to: '/kosten', label: 'Kosten' },
 ];
 </script>
 
 <template>
   <nav class="app-nav">
-    <div class="brand">
+    <router-link to="/" class="brand" aria-label="Industrial Drone Cleaning — naar de homepage">
       <img :src="logo" alt="IDC" class="logo" />
       <span class="brand-name">Industrial Drone Cleaning</span>
-    </div>
+    </router-link>
     <router-link v-for="link in links" :key="link.to" :to="link.to" class="nav-link">
       {{ link.label }}
     </router-link>
@@ -40,6 +40,7 @@ const links = [
   align-items: center;
   gap: 12px;
   margin-right: auto;
+  text-decoration: none;
 }
 
 .logo {

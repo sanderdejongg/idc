@@ -1,26 +1,46 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue';
+import { reactive, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import Blueprint from '../components/Blueprint.vue';
 import PageHero from '../components/PageHero.vue';
 
+type RequestType = 'inspectie' | 'demo';
+
+const requestTypes: Record<RequestType, string> = {
+  inspectie: 'Inspectie aanvragen',
+  demo: 'Demo aanvragen',
+};
+
+const route = useRoute();
+
 const form = reactive({
+  type: 'inspectie' as RequestType,
   naam: '',
   bedrijf: '',
   email: '',
   locatie: '',
 });
 
+watch(
+  () => route.query.type,
+  (type) => {
+    form.type = type === 'demo' ? 'demo' : 'inspectie';
+  },
+  { immediate: true },
+);
+
 const sent = ref(false);
 
 function submitForm() {
   const body = [
+    `Soort aanvraag: ${requestTypes[form.type]}`,
     `Naam: ${form.naam}`,
     `Bedrijf: ${form.bedrijf}`,
     `E-mail: ${form.email}`,
     `Locatie en object: ${form.locatie}`,
   ].join('\n');
   const mailto = `mailto:industrialdronecleaning@gmail.com?subject=${encodeURIComponent(
-    'Inspectie aanvragen',
+    requestTypes[form.type],
   )}&body=${encodeURIComponent(body)}`;
   window.location.href = mailto;
   sent.value = true;
@@ -31,13 +51,21 @@ function submitForm() {
   <main>
     <PageHero
       kicker="Contact"
-      title="Inspectie aanvragen"
-      lead="No cure, no pay: bent u niet tevreden met het resultaat, dan betaalt u niet. Vraag een inspectie aan en wij nemen contact op voor een locatiebezoek."
+      title="Inspectie of demo aanvragen"
+      lead="No cure, no pay: bent u niet tevreden met het resultaat, dan betaalt u niet. Vraag een inspectie of een demonstratie aan en wij nemen contact op voor een locatiebezoek."
     />
 
     <section class="contact">
       <Blueprint class="form-card" v-reveal>
         <form class="form" @submit.prevent="submitForm">
+          <div class="field">
+            <label for="c-type">Soort aanvraag</label>
+            <select id="c-type" v-model="form.type" class="input">
+              <option v-for="(label, value) in requestTypes" :key="value" :value="value">
+                {{ label }}
+              </option>
+            </select>
+          </div>
           <div class="field">
             <label for="c-naam">Naam</label>
             <input

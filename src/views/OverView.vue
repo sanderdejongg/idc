@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import Blueprint from '../components/Blueprint.vue';
 import PageHero from '../components/PageHero.vue';
-import zonnepanelen from '../assets/img/zonnepanelen.jpg';
-import heroImg from '../assets/img/hero.jpg';
 
 const topics = [
   {
@@ -33,97 +31,128 @@ const commitments = [
 
 <template>
   <main>
-    <PageHero
-      kicker="Over ons"
-      title="Vanuit Groningen, de hele industrie in"
-      lead="Industrial Drone Cleaning reinigt industriële objecten met een drone waaronder een hogedrukinstallatie hangt. Wat vroeger een steiger, een hoogwerker of een klimteam vroeg, doen wij vanaf de grond: sneller opgebouwd, minder risico, geen mensen op hoogte."
-    />
+    <PageHero kicker="Over ons" title="Vanuit Groningen, de hele industrie in" />
 
-    <section class="intro">
-      <div class="topics">
-        <div v-for="(topic, i) in topics" :key="topic.n" class="topic" v-reveal="i * 0.06">
-          <div class="index">{{ topic.n }}</div>
-          <h2>{{ topic.title }}</h2>
-          <p>{{ topic.text }}</p>
+    <section class="story">
+      <div class="story-copy" v-reveal>
+        <h2>Over ons</h2>
+        <p>
+          Industrial Drone Cleaning is opgericht door Rogier Verhagen en Yorrick Kuipers. Wij zijn
+          beiden al jaren actief in de industrie als Rope Access Technicians. In die jaren hebben we
+          op de hoogste en meest uiteenlopende locaties gewerkt: van het inspecteren van
+          installaties en het vervangen van onderdelen tot het reinigen van gevels en constructies.
+        </p>
+        <p>
+          Werken op hoogte brengt altijd risico's met zich mee, hoe ervaren je ook bent. Juist die
+          ervaring zette ons aan het denken: kan dit veiliger? Het antwoord vonden we in drones. Met
+          een drone voeren we het werk uit zonder dat een mens zich aan een touw hoeft te hangen of
+          op een steiger of hoogwerker hoeft te staan.
+        </p>
+        <p>
+          Wij weten dus precies wat het werk inhoudt, waar de knelpunten zitten en waar de risico's
+          liggen. Die praktijkkennis nemen we mee in elke opdracht. Zo combineren we vakmanschap uit
+          de rope access met de nieuwste dronetechnieken, voor een veilige, efficiënte en grondige
+          reiniging.
+        </p>
+        <p>
+          Veiligheid, kwaliteit en een heldere werkwijze staan bij ons voorop. Benieuwd wat wij voor
+          uw project kunnen betekenen?
+          <router-link to="/contact" class="inline-link"
+            >Neem gerust contact met ons op.</router-link
+          >
+        </p>
+        <div class="signature">
+          <strong>Rogier Verhagen &amp; Yorrick Kuipers</strong>
+          <span>Oprichters, Industrial Drone Cleaning</span>
         </div>
       </div>
-      <Blueprint class="commitments" v-reveal="0.08">
-        <h3>Vaste afspraken</h3>
-        <div class="list">
-          <div v-for="(item, i) in commitments" :key="item" class="item">
-            <span class="n">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span>{{ item }}</span>
+
+      <aside class="story-side">
+        <Blueprint class="commitments" v-reveal="0.1">
+          <h3>Vaste afspraken</h3>
+          <div class="list">
+            <div v-for="(item, i) in commitments" :key="item" class="item">
+              <span class="n">{{ String(i + 1).padStart(2, '0') }}</span>
+              <span>{{ item }}</span>
+            </div>
           </div>
-        </div>
-      </Blueprint>
+        </Blueprint>
+      </aside>
     </section>
 
-    <section class="gallery">
-      <Blueprint tag="figure" v-reveal>
-        <img :src="zonnepanelen" alt="Drone reinigt zonnepanelen" class="gallery-img" />
-      </Blueprint>
-      <Blueprint tag="figure" v-reveal="0.08">
-        <img :src="heroImg" alt="Drone in bedrijf" class="gallery-img" />
-      </Blueprint>
+    <section class="topics">
+      <div v-for="(topic, i) in topics" :key="topic.n" class="topic" v-reveal="i * 0.06">
+        <div class="index">{{ topic.n }}</div>
+        <h2>{{ topic.title }}</h2>
+        <p>{{ topic.text }}</p>
+      </div>
     </section>
   </main>
 </template>
 
 <style scoped>
-.intro {
-  padding: 64px 48px;
+.story {
+  padding: 48px 48px 40px;
   display: grid;
   grid-template-columns: 7fr 5fr;
-  gap: 56px;
+  gap: 48px;
   align-items: start;
 }
-.topics {
-  display: grid;
-  gap: 8px;
-}
-.topic {
-  padding: 22px 0;
-  border-top: 1px solid var(--color-divider);
-}
-.topic:first-child {
-  padding-top: 0;
-  border-top: none;
-}
-.index {
+.story h2 {
   font-family: var(--font-heading);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  color: var(--color-accent-700);
-}
-.topic h2 {
-  font-family: var(--font-heading);
-  font-size: 26px;
-  text-transform: uppercase;
+  font-size: 36px;
   line-height: 1.05;
-  margin: 6px 0 10px;
-}
-.topic p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-neutral-800);
-  margin: 0;
-  max-width: 60ch;
-}
-
-.commitments {
-  padding: 24px;
-}
-.commitments h3 {
-  font-family: var(--font-heading);
-  font-size: 22px;
   text-transform: uppercase;
   margin: 0 0 14px;
 }
+.story p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-neutral-800);
+  margin: 0 0 12px;
+  max-width: 68ch;
+}
+.inline-link {
+  color: var(--color-accent-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.signature {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-divider);
+  display: grid;
+  gap: 2px;
+}
+.signature strong {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.signature span {
+  font-size: 14px;
+  color: var(--color-neutral-800);
+}
+
+.story-side {
+  display: grid;
+  gap: 24px;
+}
+.commitments {
+  padding: 20px 22px;
+}
+.commitments h3 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
 .list {
   display: grid;
-  gap: 12px;
+  gap: 8px;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 .item {
   display: flex;
@@ -134,30 +163,50 @@ const commitments = [
   color: var(--color-accent-700);
 }
 
-.gallery {
-  padding: 0 48px 72px;
+.topics {
+  padding: 0 48px 56px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
 }
-.gallery-img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  display: block;
+.topic {
+  padding-top: 18px;
+  border-top: 1px solid var(--color-divider);
+}
+.index {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-700);
+}
+.topic h2 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 6px 0 8px;
+}
+.topic p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-neutral-800);
+  margin: 0;
 }
 
 @media (max-width: 900px) {
-  .intro,
-  .gallery {
+  .story,
+  .topics {
     padding-left: 24px;
     padding-right: 24px;
-  }
-  .intro {
     grid-template-columns: 1fr;
   }
-  .gallery {
-    grid-template-columns: 1fr;
+  .story {
+    padding-top: 36px;
+    gap: 28px;
+  }
+  .topics {
+    gap: 20px;
+    padding-bottom: 40px;
   }
 }
 </style>

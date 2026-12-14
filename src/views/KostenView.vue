@@ -31,7 +31,7 @@ const steps = [
 <template>
   <main>
     <PageHero
-      kicker="Prijzen"
+      kicker="Kosten"
       title="Wat een opdracht kost"
       lead="Elke locatie is anders: hoogte, vervuiling, bereikbaarheid en waterafvoer bepalen de tijd op locatie. Wij bepalen de prijs daarom na inspectie van de klus — daarna weet u precies waar u aan toe bent."
       lead-max-width="58ch"
@@ -39,12 +39,7 @@ const steps = [
 
     <section class="pricing">
       <div class="grid">
-        <Blueprint
-          v-for="(step, i) in steps"
-          :key="step.kicker"
-          v-reveal="i * 0.08"
-          class="card"
-        >
+        <Blueprint v-for="(step, i) in steps" :key="step.kicker" v-reveal="i * 0.08" class="card">
           <div class="kicker" :style="{ color: step.kickerColor }">{{ step.kicker }}</div>
           <h2>{{ step.title }}</h2>
           <div class="big" :class="{ large: step.bigLarge }">{{ step.big }}</div>
@@ -55,9 +50,18 @@ const steps = [
       <Blueprint class="note" v-reveal>
         <p>
           Wij geven pas een prijs als we de klus hebben gezien. Zo voorkomen we verrassingen
-          achteraf voor beide kanten. Alle bedragen exclusief btw.
+          achteraf voor beide kanten. En het werkt op basis van no cure, no pay: bent u niet
+          tevreden met het resultaat, dan betaalt u niet. Alle bedragen exclusief btw.
         </p>
-        <router-link to="/contact" class="btn btn-cta">Inspectie aanvragen</router-link>
+        <div class="note-actions">
+          <router-link to="/contact" class="btn btn-cta">Inspectie aanvragen</router-link>
+          <router-link
+            :to="{ path: '/contact', query: { type: 'demo' } }"
+            class="btn btn-secondary"
+          >
+            Demo aanvragen
+          </router-link>
+        </div>
       </Blueprint>
     </section>
   </main>
@@ -116,6 +120,11 @@ const steps = [
   margin: 0;
   max-width: 62ch;
   color: var(--color-neutral-800);
+}
+.note-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .btn-cta {
   background: var(--color-accent-2);
