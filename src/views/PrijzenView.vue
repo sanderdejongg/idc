@@ -1,50 +1,34 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import Blueprint from '../components/Blueprint.vue';
 import PageHero from '../components/PageHero.vue';
+import { useI18n } from '../i18n';
 
-const steps = [
-  {
-    kicker: '01 · INSPECTIE',
-    kickerColor: 'var(--color-accent-700)',
-    title: 'Locatiebezoek',
-    big: 'Eerste stap',
-    text: 'Wij bekijken het object, meten hoogte en bereikbaarheid en bepalen wat de klus vraagt aan tijd, water en veiligheidszones.',
-  },
-  {
-    kicker: '02 · REINIGEN',
-    kickerColor: 'var(--color-accent-2-700)',
-    title: 'Vaste prijs',
-    big: 'Na inspectie',
-    text: 'U krijgt één prijs voor de hele klus, inclusief drone, hogedrukinstallatie, piloot en operator. Warm water standaard, osmosewater en schoonmaakmiddelen als optie.',
-  },
-  {
-    kicker: '03 · ONDERHOUD',
-    kickerColor: 'var(--color-accent-700)',
-    title: 'Jaarcontract',
-    big: 'Op maat',
-    bigLarge: true,
-    text: 'Vaste reinigingsrondes per kwartaal of seizoen, met voorrang bij spoed en een vast tarief per ronde.',
-  },
+const { t } = useI18n();
+
+const stepStyles = [
+  { kickerColor: 'var(--color-accent-700)' },
+  { kickerColor: 'var(--color-accent-2-700)' },
+  { kickerColor: 'var(--color-accent-700)', bigLarge: true },
 ];
+
+const steps = computed(() =>
+  t.value.prijzen.steps.map((step, i) => ({ ...step, ...stepStyles[i] })),
+);
 </script>
 
 <template>
   <main>
     <PageHero
-      kicker="Prijzen"
-      title="Wat een opdracht kost"
-      lead="Elke locatie is anders: hoogte, vervuiling, bereikbaarheid en waterafvoer bepalen de tijd op locatie. Wij bepalen de prijs daarom na inspectie van de klus — daarna weet u precies waar u aan toe bent."
+      :kicker="t.prijzen.kicker"
+      :title="t.prijzen.title"
+      :lead="t.prijzen.lead"
       lead-max-width="58ch"
     />
 
     <section class="pricing">
       <div class="grid">
-        <Blueprint
-          v-for="(step, i) in steps"
-          :key="step.kicker"
-          v-reveal="i * 0.08"
-          class="card"
-        >
+        <Blueprint v-for="(step, i) in steps" :key="i" v-reveal="i * 0.08" class="card">
           <div class="kicker" :style="{ color: step.kickerColor }">{{ step.kicker }}</div>
           <h2>{{ step.title }}</h2>
           <div class="big" :class="{ large: step.bigLarge }">{{ step.big }}</div>
@@ -53,11 +37,8 @@ const steps = [
       </div>
 
       <Blueprint class="note" v-reveal>
-        <p>
-          Wij geven pas een prijs als we de klus hebben gezien. Zo voorkomen we verrassingen
-          achteraf voor beide kanten. Alle bedragen exclusief btw.
-        </p>
-        <router-link to="/contact" class="btn btn-cta">Inspectie aanvragen</router-link>
+        <p>{{ t.prijzen.note }}</p>
+        <router-link to="/contact" class="btn btn-cta">{{ t.prijzen.cta }}</router-link>
       </Blueprint>
     </section>
   </main>

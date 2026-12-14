@@ -3,54 +3,27 @@ import Blueprint from '../components/Blueprint.vue';
 import PageHero from '../components/PageHero.vue';
 import zonnepanelen from '../assets/img/zonnepanelen.jpg';
 import heroImg from '../assets/img/hero.jpg';
+import { useI18n } from '../i18n';
 
-const topics = [
-  {
-    n: '01',
-    title: 'Onze focus',
-    text: 'De industriële sector: productielocaties, havens en infrastructuur. Elke klus begint met een locatie-inspectie van hoogte, bereikbaarheid, waterafvoer, omgeving en veiligheidszones. Daarna leggen we het plan vast en werken we volgens uw eigen procedures.',
-  },
-  {
-    n: '02',
-    title: 'Vergunning en certificering',
-    text: 'Onze vluchten worden uitgevoerd met vergunning van de ILT en onze piloten zijn EASA-gecertificeerd. Dat betekent vaste procedures, aantoonbare bevoegdheid van de piloot en een risicobeoordeling per locatie: de basis om op een industrieterrein of in een haven te mogen werken.',
-  },
-  {
-    n: '03',
-    title: 'Heel Nederland',
-    text: 'Wij werken vanuit Groningen door het hele land en zijn bereikbaar voor spoedopdrachten wanneer een schip of een productielijn niet kan wachten.',
-  },
-];
-
-const commitments = [
-  'Vluchten onder ILT-vergunning',
-  'EASA-gecertificeerde piloten',
-  'Locatie-inspectie vóór elke opdracht',
-  'Werken volgens uw veiligheidsprocedures',
-  'Rapportage met beeld voor en na',
-];
+const { t } = useI18n();
 </script>
 
 <template>
   <main>
-    <PageHero
-      kicker="Over ons"
-      title="Vanuit Groningen, de hele industrie in"
-      lead="Industrial Drone Cleaning reinigt industriële objecten met een drone waaronder een hogedrukinstallatie hangt. Wat vroeger een steiger, een hoogwerker of een klimteam vroeg, doen wij vanaf de grond: sneller opgebouwd, minder risico, geen mensen op hoogte."
-    />
+    <PageHero :kicker="t.over.kicker" :title="t.over.title" :lead="t.over.lead" />
 
     <section class="intro">
       <div class="topics">
-        <div v-for="(topic, i) in topics" :key="topic.n" class="topic" v-reveal="i * 0.06">
-          <div class="index">{{ topic.n }}</div>
+        <div v-for="(topic, i) in t.over.topics" :key="i" class="topic" v-reveal="i * 0.06">
+          <div class="index">{{ String(i + 1).padStart(2, '0') }}</div>
           <h2>{{ topic.title }}</h2>
           <p>{{ topic.text }}</p>
         </div>
       </div>
       <Blueprint class="commitments" v-reveal="0.08">
-        <h3>Vaste afspraken</h3>
+        <h3>{{ t.over.commitmentsTitle }}</h3>
         <div class="list">
-          <div v-for="(item, i) in commitments" :key="item" class="item">
+          <div v-for="(item, i) in t.over.commitments" :key="i" class="item">
             <span class="n">{{ String(i + 1).padStart(2, '0') }}</span>
             <span>{{ item }}</span>
           </div>
@@ -60,10 +33,10 @@ const commitments = [
 
     <section class="gallery">
       <Blueprint tag="figure" v-reveal>
-        <img :src="zonnepanelen" alt="Drone reinigt zonnepanelen" class="gallery-img" />
+        <img :src="zonnepanelen" :alt="t.over.galleryAlts[0]" class="gallery-img" />
       </Blueprint>
       <Blueprint tag="figure" v-reveal="0.08">
-        <img :src="heroImg" alt="Drone in bedrijf" class="gallery-img" />
+        <img :src="heroImg" :alt="t.over.galleryAlts[1]" class="gallery-img" />
       </Blueprint>
     </section>
   </main>

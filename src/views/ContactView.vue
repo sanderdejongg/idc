@@ -2,6 +2,9 @@
 import { reactive, ref } from 'vue';
 import Blueprint from '../components/Blueprint.vue';
 import PageHero from '../components/PageHero.vue';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n();
 
 const form = reactive({
   naam: '',
@@ -13,14 +16,15 @@ const form = reactive({
 const sent = ref(false);
 
 function submitForm() {
+  const { fields, mailSubject } = t.value.contact;
   const body = [
-    `Naam: ${form.naam}`,
-    `Bedrijf: ${form.bedrijf}`,
-    `E-mail: ${form.email}`,
-    `Locatie en object: ${form.locatie}`,
+    `${fields.naam.label}: ${form.naam}`,
+    `${fields.bedrijf.label}: ${form.bedrijf}`,
+    `${fields.email.label}: ${form.email}`,
+    `${fields.locatie.label}: ${form.locatie}`,
   ].join('\n');
   const mailto = `mailto:industrialdronecleaning@gmail.com?subject=${encodeURIComponent(
-    'Inspectie aanvragen',
+    mailSubject,
   )}&body=${encodeURIComponent(body)}`;
   window.location.href = mailto;
   sent.value = true;
@@ -29,85 +33,76 @@ function submitForm() {
 
 <template>
   <main>
-    <PageHero
-      kicker="Contact"
-      title="Inspectie aanvragen"
-      lead="No cure, no pay: bent u niet tevreden met het resultaat, dan betaalt u niet. Vraag een inspectie aan en wij nemen contact op voor een locatiebezoek."
-    />
+    <PageHero :kicker="t.contact.kicker" :title="t.contact.title" :lead="t.contact.lead" />
 
     <section class="contact">
       <Blueprint class="form-card" v-reveal>
         <form class="form" @submit.prevent="submitForm">
           <div class="field">
-            <label for="c-naam">Naam</label>
+            <label for="c-naam">{{ t.contact.fields.naam.label }}</label>
             <input
               id="c-naam"
               v-model="form.naam"
               class="input"
               type="text"
-              placeholder="Uw naam"
+              :placeholder="t.contact.fields.naam.placeholder"
               required
             />
           </div>
           <div class="field">
-            <label for="c-bedrijf">Bedrijf</label>
+            <label for="c-bedrijf">{{ t.contact.fields.bedrijf.label }}</label>
             <input
               id="c-bedrijf"
               v-model="form.bedrijf"
               class="input"
               type="text"
-              placeholder="Bedrijfsnaam"
+              :placeholder="t.contact.fields.bedrijf.placeholder"
             />
           </div>
           <div class="field">
-            <label for="c-mail">E-mail</label>
+            <label for="c-mail">{{ t.contact.fields.email.label }}</label>
             <input
               id="c-mail"
               v-model="form.email"
               class="input"
               type="email"
-              placeholder="naam@bedrijf.nl"
+              :placeholder="t.contact.fields.email.placeholder"
               required
             />
           </div>
           <div class="field">
-            <label for="c-locatie">Locatie en object</label>
+            <label for="c-locatie">{{ t.contact.fields.locatie.label }}</label>
             <input
               id="c-locatie"
               v-model="form.locatie"
               class="input"
               type="text"
-              placeholder="bv. hal 3, Eemshaven — gevel 18 m"
+              :placeholder="t.contact.fields.locatie.placeholder"
             />
           </div>
-          <button type="submit" class="btn btn-cta">Aanvraag versturen</button>
-          <p class="guarantee">No cure, no pay</p>
-          <p v-if="sent" class="confirm">
-            Uw mailclient wordt geopend om de aanvraag te versturen.
-          </p>
+          <button type="submit" class="btn btn-cta">{{ t.contact.submit }}</button>
+          <p class="guarantee">{{ t.contact.guarantee }}</p>
+          <p v-if="sent" class="confirm">{{ t.contact.confirm }}</p>
         </form>
       </Blueprint>
 
       <div class="direct" v-reveal="0.08">
-        <h2>Direct contact</h2>
+        <h2>{{ t.contact.directTitle }}</h2>
         <div class="rows">
           <div>
-            <span class="label">Telefoon</span>
-            <a href="tel:+31634001338">06 34 00 13 38</a>
+            <span class="label">{{ t.contact.phoneLabel }}</span>
+            <a href="tel:+31634001338">{{ t.phone }}</a>
           </div>
           <div>
-            <span class="label">E-mail</span>
+            <span class="label">{{ t.contact.emailLabel }}</span>
             <a href="mailto:industrialdronecleaning@gmail.com">industrialdronecleaning@gmail.com</a>
           </div>
           <div>
-            <span class="label">Standplaats</span>
-            Groningen — werkgebied heel Nederland
+            <span class="label">{{ t.contact.baseLabel }}</span>
+            {{ t.contact.base }}
           </div>
         </div>
-        <p class="hint">
-          Stuur bij je aanvraag zo mogelijk een foto van het object en de hoogte mee; dan kunnen wij
-          vaak al voor het locatiebezoek een indicatie geven.
-        </p>
+        <p class="hint">{{ t.contact.hint }}</p>
       </div>
     </section>
   </main>
